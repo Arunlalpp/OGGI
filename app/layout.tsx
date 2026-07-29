@@ -1,20 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Big_Shoulders, Poppins } from "next/font/google";
 import "./globals.css";
 import SmoothScrollProvider from "@/components/providers/SmoothScrollProvider";
 import CustomCursor from "@/components/Cursor/CustomCursor";
+import Preloader from "@/components/Preloader/Preloader";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const bigShoulders = Big_Shoulders({
+  variable: "--font-big-shoulders",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["700", "800", "900"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -42,8 +43,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
-      <body className="bg-oggi-black text-oggi-white antialiased overflow-x-hidden">
+    <html lang="en" className={`${bigShoulders.variable} ${poppins.variable}`}>
+      <body className="bg-oggi-black text-oggi-white antialiased overflow-x-clip">
+        <Preloader />
         <SmoothScrollProvider>
           <CustomCursor />
           {children}

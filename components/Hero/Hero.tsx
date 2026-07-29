@@ -1,219 +1,223 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion } from 'framer-motion';
 import { RiArrowDownLine } from 'react-icons/ri';
-import VideoPlayer from '@/components/VideoPlayer/VideoPlayer';
+import { useScrollScrub } from '@/hooks/useScrollScrub';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const headlineRef = useRef<HTMLDivElement>(null);
-  const subtitleRef = useRef<HTMLParagraphElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-  const scrollIndicatorRef = useRef<HTMLDivElement>(null);
-  const videoOverlayRef = useRef<HTMLDivElement>(null);
+    const sectionRef = useRef<HTMLElement>(null);
+    const desktopVideoRef = useRef<HTMLVideoElement>(null);
+    const mobileVideoRef = useRef<HTMLVideoElement>(null);
+    const overlayRef = useRef<HTMLDivElement>(null);
+    const fillRef = useRef<HTMLSpanElement>(null);
+    const headlineRef = useRef<HTMLDivElement>(null);
+    const subtitleRef = useRef<HTMLParagraphElement>(null);
+    const ctaRef = useRef<HTMLDivElement>(null);
+    const [reduced, setReduced] = useState(false);
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    useEffect(() => {
+        setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }, []);
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.3 });
+    // Content fades out over the first 16% of scroll so the video takes over.
+    const onProgress = useCallback((p: number) => {
+        const fade = 1 - Math.min(Math.max(p / 0.16, 0), 1);
+        if (overlayRef.current) {
+            overlayRef.current.style.opacity = String(fade);
+            overlayRef.current.style.transform = `translateY(${-(1 - fade) * 24}px)`;
+            overlayRef.current.style.pointerEvents = fade < 0.05 ? 'none' : 'auto';
+        }
+        if (fillRef.current) fillRef.current.style.width = `${(p * 100).toFixed(2)}%`;
+    }, []);
 
-      // Video overlay reveal
-      tl.fromTo(
-        videoOverlayRef.current,
-        { opacity: 1 },
-        { opacity: 0.55, duration: 2, ease: 'power2.out' }
-      );
+    useScrollScrub({ trigger: sectionRef, video: desktopVideoRef, enabled: !reduced, ease: 1, onProgress });
+    useScrollScrub({ trigger: sectionRef, video: mobileVideoRef, enabled: !reduced, ease: 1 });
 
-      // Headline lines
-      const lines = headlineRef.current?.querySelectorAll('.hero-line');
-      if (lines) {
-        tl.fromTo(
-          lines,
-          { yPercent: 120, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 1.2, stagger: 0.15, ease: 'power4.out' },
-          '-=1.5'
-        );
-      }
+    // Reduced motion: quiet autoplay loop instead of scroll-scrubbing.
+    useEffect(() => {
+        if (!reduced) return;
+        [desktopVideoRef.current, mobileVideoRef.current].forEach((v) => {
+            if (!v) return;
+            v.loop = true;
+            v.muted = true;
+            v.play().catch(() => undefined);
+        });
+    }, [reduced]);
 
-      // Subtitle
-      tl.fromTo(
-        subtitleRef.current,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
-        '-=0.6'
-      );
+    // Intro reveal: plays once on mount, independent of scroll.
+    useEffect(() => {
+        if (reduced) return;
 
-      // CTA
-      tl.fromTo(
-        ctaRef.current,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
-        '-=0.5'
-      );
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({ delay: 0.3 });
 
-      // Scroll indicator
-      tl.fromTo(
-        scrollIndicatorRef.current,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.5 },
-        '-=0.3'
-      );
+            const lines = headlineRef.current?.querySelectorAll('.hero-line');
+            if (lines) {
+                tl.fromTo(
+                    lines,
+                    { yPercent: 120, opacity: 0 },
+                    { yPercent: 0, opacity: 1, duration: 1.2, stagger: 0.15, ease: 'power4.out' }
+                );
+            }
 
-      // Scroll-driven parallax on hero content
-      gsap.to(headlineRef.current, {
-        yPercent: 30,
-        opacity: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
+            tl.fromTo(
+                subtitleRef.current,
+                { opacity: 0, y: 20 },
+                { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
+                '-=0.6'
+            );
 
-      // Scale video on scroll
-      gsap.to('.hero-video-wrap', {
-        scale: 1.05,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-    }, sectionRef);
+            tl.fromTo(
+                ctaRef.current,
+                { opacity: 0, y: 20 },
+                { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
+                '-=0.5'
+            );
+        }, sectionRef);
 
-    return () => ctx.revert();
-  }, []);
+        return () => ctx.revert();
+    }, [reduced]);
 
-  const scrollToNext = () => {
-    const next = sectionRef.current?.nextElementSibling;
-    if (next) {
-      const lenis = (window as typeof window & { lenis?: { scrollTo: (el: Element, options: object) => void } }).lenis;
-      if (lenis) {
-        lenis.scrollTo(next, { duration: 1.5 });
-      } else {
-        next.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
-
-  return (
-    <section
-      ref={sectionRef}
-      className="relative w-full h-screen min-h-[600px] overflow-hidden"
-      aria-label="Hero section"
-    >
-      {/* Background Video */}
-      <div className="hero-video-wrap absolute inset-0 w-full h-full">
-        <VideoPlayer
-          src="/videos/hero.mp4"
-          poster="/images/hero-poster.jpg"
-          className="w-full h-full"
-          objectFit="cover"
-        />
-      </div>
-
-      {/* Gradient overlays */}
-      <div
-        ref={videoOverlayRef}
-        className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/80 z-10"
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent z-10" />
-
-      {/* Hero Content */}
-      <div className="relative z-20 flex flex-col justify-end h-full pb-24 md:pb-32 px-6 md:px-16 lg:px-24 max-w-[1600px] mx-auto">
-        {/* Tag line */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-          className="flex items-center gap-3 mb-8"
+    return (
+        <section
+            ref={sectionRef}
+            id="top"
+            aria-label="Watch the OGGI story come together"
+            className={reduced ? 'relative w-full h-screen min-h-[600px]' : 'relative w-full h-[400vh]'}
         >
-          <span className="w-10 h-px bg-oggi-gold" />
-          <span className="text-oggi-gold font-body text-xs tracking-luxury uppercase">
-            New Collection 2025
-          </span>
-        </motion.div>
+            <div
+                className={
+                    reduced
+                        ? 'relative w-full h-screen min-h-[600px] overflow-hidden'
+                        : 'sticky top-0 w-full h-screen overflow-hidden'
+                }
+            >
+                {/* Scroll-scrubbed video (responsive: desktop vs mobile shoot) */}
+                <video
+                    ref={desktopVideoRef}
+                    poster="/images/hero-poster.jpg"
+                    muted
+                    playsInline
+                    preload="auto"
+                    disablePictureInPicture
+                    className="hidden md:block absolute inset-0 w-full h-full object-cover"
+                >
+                    <source src="/videos/hero-desktop.mp4" type="video/mp4" />
+                </video>
+                <video
+                    ref={mobileVideoRef}
+                    poster="/images/hero-poster-mobile.jpg"
+                    muted
+                    playsInline
+                    preload="auto"
+                    disablePictureInPicture
+                    className="block md:hidden absolute inset-0 w-full h-full object-cover"
+                >
+                    <source src="/videos/hero-mobile.mp4" type="video/mp4" />
+                </video>
 
-        {/* Headline */}
-        <div ref={headlineRef} className="mb-8 overflow-hidden">
-          <div className="hero-line overflow-hidden">
-            <h1 className="font-display font-light text-[clamp(3.5rem,10vw,10rem)] leading-hero tracking-hero text-oggi-white">
-              Crafted for
-            </h1>
-          </div>
-          <div className="hero-line overflow-hidden">
-            <h1 className="font-display font-light text-[clamp(3.5rem,10vw,10rem)] leading-hero tracking-hero text-gradient-gold">
-              the Modern
-            </h1>
-          </div>
-          <div className="hero-line overflow-hidden">
-            <h1 className="font-display font-light text-[clamp(3.5rem,10vw,10rem)] leading-hero tracking-hero text-oggi-white">
-              Man.
-            </h1>
-          </div>
-        </div>
+                {/* Gradient overlays */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/80 z-10" />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-transparent z-10" />
 
-        {/* Subtitle */}
-        <p
-          ref={subtitleRef}
-          className="font-body text-sm md:text-base text-oggi-subtle tracking-luxury uppercase max-w-md mb-12 opacity-0"
-        >
-          Premium Menswear · Timeless Elegance · Indian Craftsmanship
-        </p>
+                {/* Hero Content — fades out early as the scrub takes over */}
+                <div
+                    ref={overlayRef}
+                    className="absolute inset-0 z-20 flex flex-col justify-end h-full pb-14 md:pb-32 px-6 md:px-16 lg:px-24 max-w-[1600px] mx-auto"
+                >
+                    {/* Tag line */}
+                    <motion.div
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.8, duration: 0.6 }}
+                        className="flex items-center gap-3 mb-4 md:mb-8"
+                    >
+                        <span className="w-10 h-px bg-oggi-accent" />
+                        <span className="text-oggi-accent font-body text-xs tracking-luxury uppercase">
+                            New Collection 2025
+                        </span>
+                    </motion.div>
 
-        {/* CTA */}
-        <div ref={ctaRef} className="flex flex-wrap items-center gap-6 opacity-0">
-          <button className="group relative px-10 py-4 bg-oggi-gold text-oggi-black font-body text-sm tracking-luxury uppercase font-medium overflow-hidden transition-all duration-300 hover:shadow-[0_0_40px_rgba(201,169,110,0.4)]">
-            <span className="relative z-10">Explore Collection</span>
-            <span className="absolute inset-0 bg-oggi-gold-light transform -translate-x-full group-hover:translate-x-0 transition-transform duration-400 ease-out" />
-          </button>
-          <button className="group flex items-center gap-3 text-sm font-body tracking-luxury uppercase text-oggi-subtle hover:text-oggi-white transition-colors duration-300">
-            <span className="w-8 h-px bg-oggi-gold group-hover:w-12 transition-all duration-300" />
-            Watch Story
-          </button>
-        </div>
-      </div>
+                    {/* Headline */}
+                    <div ref={headlineRef} className="mb-4 md:mb-8 overflow-hidden">
+                        <div className="hero-line overflow-hidden">
+                            <h1 className="font-display font-black text-[clamp(2.5rem,11vw,10rem)] leading-hero tracking-hero uppercase text-oggi-white">
+                                Crafted for
+                            </h1>
+                        </div>
+                        <div className="hero-line overflow-hidden">
+                            <h1 className="font-display font-black text-[clamp(2.5rem,11vw,10rem)] leading-hero tracking-hero uppercase text-gradient-accent">
+                                the Modern
+                            </h1>
+                        </div>
+                        <div className="hero-line overflow-hidden">
+                            <h1 className="font-display font-black text-[clamp(2.5rem,11vw,10rem)] leading-hero tracking-hero uppercase text-oggi-white">
+                                Man.
+                            </h1>
+                        </div>
+                    </div>
 
-      {/* Scroll Indicator */}
-      <div
-        ref={scrollIndicatorRef}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 opacity-0"
-      >
-        <button
-          onClick={scrollToNext}
-          aria-label="Scroll down"
-          className="flex flex-col items-center gap-2 text-oggi-subtle hover:text-oggi-gold transition-colors duration-300"
-        >
-          <span className="text-[10px] font-body tracking-luxury uppercase">Scroll</span>
-          <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5, ease: 'easeInOut' }}
-          >
-            <RiArrowDownLine size={16} />
-          </motion.div>
-        </button>
-      </div>
+                    {/* Subtitle */}
+                    <p
+                        ref={subtitleRef}
+                        className="font-body text-sm md:text-base text-oggi-subtle tracking-luxury uppercase max-w-md mb-6 md:mb-12 opacity-0"
+                    >
+                        Premium Menswear · Timeless Elegance · Indian Craftsmanship
+                    </p>
 
-      {/* Side text decoration */}
-      <div className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 z-20 flex-col items-center gap-4">
-        <span
-          className="font-body text-[10px] tracking-luxury uppercase text-oggi-muted"
-          style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}
-        >
-          oggi.in
-        </span>
-        <span className="w-px h-16 bg-gradient-to-b from-oggi-gold/50 to-transparent" />
-      </div>
-    </section>
-  );
+                    {/* CTA */}
+                    <div ref={ctaRef} className="flex flex-wrap items-center gap-4 md:gap-6 opacity-0">
+                        <button className="group relative px-10 py-4 bg-oggi-accent text-oggi-white font-body text-sm tracking-luxury uppercase font-medium overflow-hidden transition-all duration-300 hover:shadow-[0_0_40px_rgba(65,105,225,0.4)]">
+                            <span className="relative z-10">Explore Collection</span>
+                            <span className="absolute inset-0 bg-oggi-accent-light transform -translate-x-full group-hover:translate-x-0 transition-transform duration-400 ease-out" />
+                        </button>
+                        <button className="group flex items-center gap-3 text-sm font-body tracking-luxury uppercase text-oggi-subtle hover:text-oggi-white transition-colors duration-300">
+                            <span className="w-8 h-px bg-oggi-accent group-hover:w-12 transition-all duration-300" />
+                            Watch Story
+                        </button>
+                    </div>
+
+                    {/* Side text decoration */}
+                    <div className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 flex-col items-center gap-4">
+                        <span
+                            className="font-body text-[10px] tracking-luxury uppercase text-oggi-muted"
+                            style={{ writingMode: 'vertical-rl', textOrientation: 'mixed' }}
+                        >
+                            oggi.in
+                        </span>
+                        <span className="w-px h-16 bg-gradient-to-b from-oggi-accent/50 to-transparent" />
+                    </div>
+                </div>
+
+                {/* Scrub HUD — communicates that scrolling drives the video */}
+                {!reduced && (
+                    <div
+                        aria-hidden
+                        className="absolute inset-x-6 bottom-8 z-20 mx-auto flex max-w-[1600px] items-center gap-3 font-body text-[10px] uppercase tracking-luxury text-oggi-subtle md:inset-x-16 lg:inset-x-24"
+                    >
+                        <span className="relative h-px flex-1 overflow-hidden bg-oggi-border">
+                            <span ref={fillRef} className="absolute inset-y-0 left-0 w-0 bg-oggi-accent" />
+                        </span>
+                        <span className="whitespace-nowrap">Scroll to reveal</span>
+                    </div>
+                )}
+
+                {reduced && (
+                    <motion.div
+                        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-oggi-subtle/60"
+                        animate={{ y: [0, 8, 0] }}
+                        transition={{ duration: 2, repeat: Infinity }}
+                        aria-hidden
+                    >
+                        <RiArrowDownLine size={22} />
+                    </motion.div>
+                )}
+            </div>
+        </section>
+    );
 }

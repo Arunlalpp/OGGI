@@ -8,13 +8,13 @@ import { motion } from 'framer-motion';
 gsap.registerPlugin(ScrollTrigger);
 
 const galleryItems = [
-  { id: 1, col: 'tall', gradient: 'from-stone-800 to-stone-600', label: 'Summer 2025' },
-  { id: 2, col: 'wide', gradient: 'from-zinc-700 to-zinc-900', label: 'Campaign 01' },
-  { id: 3, col: 'square', gradient: 'from-amber-900 to-amber-700', label: 'Editorial' },
-  { id: 4, col: 'square', gradient: 'from-slate-800 to-slate-600', label: 'Lookbook' },
-  { id: 5, col: 'tall', gradient: 'from-neutral-700 to-neutral-900', label: 'Crafts' },
-  { id: 6, col: 'wide', gradient: 'from-stone-700 to-stone-500', label: 'Campaign 02' },
-  { id: 7, col: 'square', gradient: 'from-zinc-800 to-zinc-600', label: 'Men\'s Edit' },
+  { id: 1, col: 'tall', image: '/images/gallery/gallery-1.jpg', label: 'Style That Leads' },
+  { id: 2, col: 'wide', image: '/images/gallery/gallery-7.jpg', label: 'Campaign 01' },
+  { id: 3, col: 'square', image: '/images/gallery/gallery-3.jpg', label: 'Editorial' },
+  { id: 4, col: 'square', image: '/images/gallery/gallery-5.jpg', label: 'Lookbook' },
+  { id: 5, col: 'tall', image: '/images/gallery/gallery-2.jpg', label: 'Store Drop' },
+  { id: 6, col: 'wide', image: '/images/gallery/gallery-4.jpg', label: 'Campaign 02' },
+  { id: 7, col: 'square', image: '/images/gallery/gallery-6.jpg', label: "Men's Edit" },
 ];
 
 const heightMap: Record<string, string> = {
@@ -93,15 +93,15 @@ export default function Gallery() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div>
             <div className="flex items-center gap-4 mb-6">
-              <span className="w-6 h-px bg-oggi-gold" />
-              <span className="font-body text-xs tracking-luxury uppercase text-oggi-gold">
+              <span className="w-6 h-px bg-oggi-accent" />
+              <span className="font-body text-xs tracking-luxury uppercase text-oggi-accent">
                 Campaign Gallery
               </span>
             </div>
-            <h2 className="font-display font-light text-[clamp(2.5rem,6vw,5rem)] leading-display tracking-hero text-oggi-white">
+            <h2 className="font-display font-black text-[clamp(2.5rem,6vw,5rem)] leading-display tracking-hero uppercase text-oggi-white">
               The OGGI
               <br />
-              <span className="text-gradient-gold">Aesthetic</span>
+              <span className="text-gradient-accent">Aesthetic</span>
             </h2>
           </div>
           <p className="font-body text-oggi-subtle text-sm max-w-xs leading-relaxed">
@@ -117,13 +117,13 @@ export default function Gallery() {
               className={`gallery-item relative overflow-hidden rounded-2xl cursor-pointer group ${colMap[item.col]} ${heightMap[item.col]}`}
             >
               {/* Inner for parallax */}
-              <div
-                className={`gallery-inner absolute inset-0 bg-gradient-to-br ${item.gradient} w-full h-[120%] -top-[10%]`}
-              >
-                {/* Abstract fashion visual */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-12 h-16 bg-white/10 rounded-sm" style={{ boxShadow: '0 0 60px rgba(201,169,110,0.1)' }} />
-                </div>
+              <div className="gallery-inner absolute inset-0 w-full h-[120%] -top-[10%]">
+                <img
+                  src={item.image}
+                  alt={item.label}
+                  loading="lazy"
+                  className="w-full h-full object-cover grayscale-[15%] contrast-[1.05] transition-transform duration-700 group-hover:scale-110"
+                />
                 <div className="absolute inset-0 bg-black/20" />
               </div>
 
@@ -133,10 +133,10 @@ export default function Gallery() {
                 whileHover={{ opacity: 1 }}
                 className="absolute inset-0 bg-black/50 z-10 flex flex-col justify-end p-6 transition-opacity duration-300"
               >
-                <span className="font-body text-xs tracking-luxury uppercase text-oggi-gold block mb-2">
+                <span className="font-body text-xs tracking-luxury uppercase text-oggi-accent block mb-2">
                   {item.label}
                 </span>
-                <span className="font-display text-2xl font-light text-oggi-white">
+                <span className="font-display text-2xl font-black text-oggi-white">
                   View →
                 </span>
               </motion.div>
@@ -156,7 +156,7 @@ export default function Gallery() {
           <motion.a
             href="#"
             whileHover={{ scale: 1.02 }}
-            className="flex items-center gap-4 glass px-8 py-4 rounded-full text-sm font-body tracking-luxury uppercase text-oggi-subtle hover:text-oggi-gold hover:border-oggi-gold/30 transition-all duration-300"
+            className="flex items-center gap-4 glass px-8 py-4 rounded-full text-sm font-body tracking-luxury uppercase text-oggi-subtle hover:text-oggi-accent hover:border-oggi-accent/30 transition-all duration-300"
           >
             <span className="w-4 h-4 rounded-sm bg-gradient-to-br from-purple-500 to-orange-500 flex-shrink-0" />
             Follow @OGGIFashion on Instagram

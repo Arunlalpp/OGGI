@@ -60,18 +60,19 @@ export default function Navbar() {
     <>
       <motion.nav
         ref={navRef}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled
-            ? 'glass border-b border-white/5 py-4'
-            : 'bg-gradient-to-b from-black/60 to-transparent py-6'
-        }`}
-        initial={{ opacity: 0 }}
+        className="fixed top-0 left-0 right-0 z-50"
       >
-        <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex items-center justify-between">
+        <div
+          className={`relative mx-auto flex items-center justify-between transition-all duration-500 ${
+            isScrolled
+              ? 'my-3 max-w-[1552px] px-6 md:px-10 py-3 rounded-full border border-white/10 bg-oggi-black/70 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.4)]'
+              : 'max-w-[1600px] px-6 md:px-12 py-6 bg-gradient-to-b from-black/60 to-transparent'
+          }`}
+        >
           {/* Logo */}
           <Link
             href="/"
-            className="font-display text-2xl md:text-3xl font-light tracking-[0.3em] text-oggi-white hover:text-oggi-gold transition-colors duration-300"
+            className="font-display text-2xl md:text-3xl font-black tracking-tight text-oggi-white hover:text-oggi-accent transition-colors duration-300"
           >
             OGGI
           </Link>
@@ -85,7 +86,7 @@ export default function Navbar() {
                 className="text-sm font-body tracking-luxury text-oggi-subtle hover:text-oggi-white transition-colors duration-300 uppercase relative group"
               >
                 {link.label}
-                <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-oggi-gold transition-all duration-300 group-hover:w-full" />
+                <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-oggi-accent transition-all duration-300 group-hover:w-full" />
               </button>
             ))}
           </div>
@@ -103,7 +104,7 @@ export default function Navbar() {
               className="p-2 text-oggi-subtle hover:text-oggi-white transition-colors duration-200 relative"
             >
               <RiShoppingBagLine size={20} />
-              <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-oggi-gold" />
+              <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-oggi-accent" />
             </button>
             <button
               aria-label="Menu"
@@ -134,7 +135,7 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 + 0.2, duration: 0.5 }}
                   onClick={() => scrollToSection(link.href)}
-                  className="font-display text-4xl font-light tracking-display text-oggi-white hover:text-oggi-gold transition-colors duration-300"
+                  className="font-display text-4xl font-black tracking-display text-oggi-white hover:text-oggi-accent transition-colors duration-300"
                 >
                   {link.label}
                 </motion.button>
@@ -146,9 +147,9 @@ export default function Navbar() {
               transition={{ delay: 0.6 }}
               className="absolute bottom-16 flex items-center gap-2"
             >
-              <span className="w-8 h-px bg-oggi-gold" />
-              <span className="text-oggi-gold font-body text-xs tracking-luxury uppercase">Since 1995</span>
-              <span className="w-8 h-px bg-oggi-gold" />
+              <span className="w-8 h-px bg-oggi-accent" />
+              <span className="text-oggi-accent font-body text-xs tracking-luxury uppercase">Since 1995</span>
+              <span className="w-8 h-px bg-oggi-accent" />
             </motion.div>
           </motion.div>
         )}

@@ -84,18 +84,18 @@ export default function CTA() {
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen section-padding px-6">
         {/* Tag */}
         <div className="flex items-center gap-4 mb-10">
-          <span className="w-12 h-px bg-oggi-gold" />
-          <span className="font-body text-xs tracking-luxury uppercase text-oggi-gold">
+          <span className="w-12 h-px bg-oggi-accent" />
+          <span className="font-body text-xs tracking-luxury uppercase text-oggi-accent">
             Join the OGGI World
           </span>
-          <span className="w-12 h-px bg-oggi-gold" />
+          <span className="w-12 h-px bg-oggi-accent" />
         </div>
 
         {/* Headline */}
         <div className="cta-title text-center mb-8">
-          <h2 className="font-display font-light text-[clamp(3rem,8vw,8rem)] leading-hero tracking-hero text-oggi-white">
+          <h2 className="font-display font-black text-[clamp(3rem,8vw,8rem)] leading-hero tracking-hero uppercase text-oggi-white">
             <span className="block">Dress Like</span>
-            <span className="block text-gradient-gold">You Mean It.</span>
+            <span className="block text-gradient-accent">You Mean It.</span>
           </h2>
         </div>
 
@@ -123,7 +123,7 @@ export default function CTA() {
                 type="submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="flex items-center gap-2 px-8 py-4 bg-oggi-gold text-oggi-black font-body text-sm tracking-luxury uppercase font-medium rounded-full m-1 hover:bg-oggi-gold-light transition-colors duration-200"
+                className="flex items-center gap-2 px-8 py-4 bg-oggi-accent text-oggi-white font-body text-sm tracking-luxury uppercase font-medium rounded-full m-1 hover:bg-oggi-accent-light transition-colors duration-200"
               >
                 Subscribe
                 <RiArrowRightLine size={14} />
@@ -133,9 +133,9 @@ export default function CTA() {
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="glass-gold rounded-full px-8 py-4 text-center"
+              className="glass-accent rounded-full px-8 py-4 text-center"
             >
-              <span className="text-oggi-gold font-body text-sm tracking-luxury">
+              <span className="text-oggi-accent font-body text-sm tracking-luxury">
                 ✓ Welcome to the OGGI family. Look out for exclusives.
               </span>
             </motion.div>
@@ -148,11 +148,11 @@ export default function CTA() {
         {/* Store Locator */}
         <motion.button
           whileHover={{ y: -2 }}
-          className="flex items-center gap-3 text-sm font-body tracking-luxury uppercase text-oggi-subtle hover:text-oggi-gold transition-colors duration-300 group"
+          className="flex items-center gap-3 text-sm font-body tracking-luxury uppercase text-oggi-subtle hover:text-oggi-accent transition-colors duration-300 group"
         >
-          <RiMapPinLine size={16} className="text-oggi-gold" />
+          <RiMapPinLine size={16} className="text-oggi-accent" />
           Find a Store Near You
-          <span className="w-0 group-hover:w-6 h-px bg-oggi-gold transition-all duration-300" />
+          <span className="w-0 group-hover:w-6 h-px bg-oggi-accent transition-all duration-300" />
         </motion.button>
       </div>
     </section>

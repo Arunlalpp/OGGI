@@ -108,16 +108,16 @@ export default function WhyOggi() {
         {/* Header */}
         <div className="text-center mb-20">
           <div className="flex items-center justify-center gap-4 mb-6">
-            <span className="w-12 h-px bg-oggi-gold" />
-            <span className="font-body text-xs tracking-luxury uppercase text-oggi-gold">
+            <span className="w-12 h-px bg-oggi-accent" />
+            <span className="font-body text-xs tracking-luxury uppercase text-oggi-accent">
               The OGGI Difference
             </span>
-            <span className="w-12 h-px bg-oggi-gold" />
+            <span className="w-12 h-px bg-oggi-accent" />
           </div>
-          <h2 className="font-display font-light text-[clamp(2.5rem,6vw,5.5rem)] leading-display tracking-hero text-oggi-white mb-6">
+          <h2 className="font-display font-black text-[clamp(2.5rem,6vw,5.5rem)] leading-display tracking-hero uppercase text-oggi-white mb-6">
             Why Choose
             <br />
-            <span className="text-gradient-gold">OGGI</span>
+            <span className="text-gradient-accent">OGGI</span>
           </h2>
           <p className="font-body text-oggi-subtle text-base md:text-lg max-w-lg mx-auto leading-relaxed">
             We don&apos;t just make clothes. We craft experiences that elevate how you carry yourself every day.
@@ -129,18 +129,18 @@ export default function WhyOggi() {
           {features.map((feature, i) => (
             <motion.div
               key={feature.title}
-              className="feature-card glass rounded-2xl p-8 group hover:border-oggi-gold/30 transition-all duration-500 cursor-default"
+              className="feature-card glass rounded-2xl p-8 group hover:border-oggi-accent/30 transition-all duration-500 cursor-default"
               whileHover={{ y: -4 }}
               transition={{ duration: 0.3 }}
             >
               {/* Icon */}
-              <div className="w-12 h-12 glass-gold rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
-                <feature.icon size={22} className="text-oggi-gold" />
+              <div className="w-12 h-12 glass-accent rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                <feature.icon size={22} className="text-oggi-accent" />
               </div>
 
               {/* Metric */}
               <div className="mb-4">
-                <span className="font-display text-3xl font-light text-gradient-gold">
+                <span className="font-display text-3xl font-black text-gradient-accent">
                   {feature.metric}
                 </span>
                 <span className="font-body text-xs tracking-luxury uppercase text-oggi-muted ml-2">
@@ -156,7 +156,7 @@ export default function WhyOggi() {
               </p>
 
               {/* Hover line */}
-              <div className="mt-6 h-px bg-gradient-to-r from-oggi-gold/0 via-oggi-gold/30 to-oggi-gold/0 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
+              <div className="mt-6 h-px bg-gradient-to-r from-oggi-accent/0 via-oggi-accent/30 to-oggi-accent/0 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
             </motion.div>
           ))}
         </div>
@@ -185,7 +185,7 @@ export default function WhyOggi() {
               <span
                 key={i}
                 className={`font-body text-sm tracking-luxury uppercase ${
-                  item === '·' ? 'text-oggi-gold' : 'text-oggi-muted'
+                  item === '·' ? 'text-oggi-accent' : 'text-oggi-muted'
                 }`}
               >
                 {item}

@@ -125,25 +125,25 @@ export default function Craftsmanship() {
             {/* Left: Text */}
             <div ref={textBlockRef}>
               <div className="flex items-center gap-4 mb-10">
-                <span className="w-6 h-px bg-oggi-gold" />
-                <span className="font-body text-xs tracking-luxury uppercase text-oggi-gold">
+                <span className="w-6 h-px bg-oggi-accent" />
+                <span className="font-body text-xs tracking-luxury uppercase text-oggi-accent">
                   Craftsmanship
                 </span>
               </div>
 
               <div className="mb-10">
                 <div className="craft-line overflow-hidden mb-2">
-                  <h2 className="font-display font-light text-[clamp(2.5rem,5vw,5rem)] leading-display tracking-hero text-oggi-white">
+                  <h2 className="font-display font-black text-[clamp(2.5rem,5vw,5rem)] leading-display tracking-hero uppercase text-oggi-white">
                     Every stitch
                   </h2>
                 </div>
                 <div className="craft-line overflow-hidden mb-2">
-                  <h2 className="font-display font-light text-[clamp(2.5rem,5vw,5rem)] leading-display tracking-hero text-gradient-gold">
+                  <h2 className="font-display font-black text-[clamp(2.5rem,5vw,5rem)] leading-display tracking-hero uppercase text-gradient-accent">
                     tells a story
                   </h2>
                 </div>
                 <div className="craft-line overflow-hidden">
-                  <h2 className="font-display font-light text-[clamp(2.5rem,5vw,5rem)] leading-display tracking-hero text-oggi-white">
+                  <h2 className="font-display font-black text-[clamp(2.5rem,5vw,5rem)] leading-display tracking-hero uppercase text-oggi-white">
                     of mastery.
                   </h2>
                 </div>
@@ -157,22 +157,22 @@ export default function Craftsmanship() {
               <div className="flex gap-10">
                 <div>
                   <div className="flex items-end gap-1">
-                    <span className="craft-counter font-display text-5xl font-light text-oggi-gold" data-target="48">0</span>
-                    <span className="font-display text-2xl font-light text-oggi-gold mb-1">+</span>
+                    <span className="craft-counter font-display text-5xl font-black text-oggi-accent" data-target="48">0</span>
+                    <span className="font-display text-2xl font-black text-oggi-accent mb-1">+</span>
                   </div>
                   <p className="font-body text-xs tracking-luxury uppercase text-oggi-muted">QC Points</p>
                 </div>
                 <div>
                   <div className="flex items-end gap-1">
-                    <span className="craft-counter font-display text-5xl font-light text-oggi-gold" data-target="30">0</span>
-                    <span className="font-display text-2xl font-light text-oggi-gold mb-1">+</span>
+                    <span className="craft-counter font-display text-5xl font-black text-oggi-accent" data-target="30">0</span>
+                    <span className="font-display text-2xl font-black text-oggi-accent mb-1">+</span>
                   </div>
                   <p className="font-body text-xs tracking-luxury uppercase text-oggi-muted">Years Expertise</p>
                 </div>
                 <div>
                   <div className="flex items-end gap-1">
-                    <span className="craft-counter font-display text-5xl font-light text-oggi-gold" data-target="100">0</span>
-                    <span className="font-display text-2xl font-light text-oggi-gold mb-1">%</span>
+                    <span className="craft-counter font-display text-5xl font-black text-oggi-accent" data-target="100">0</span>
+                    <span className="font-display text-2xl font-black text-oggi-accent mb-1">%</span>
                   </div>
                   <p className="font-body text-xs tracking-luxury uppercase text-oggi-muted">Premium Fabric</p>
                 </div>
@@ -181,7 +181,7 @@ export default function Craftsmanship() {
 
             {/* Right: Materials */}
             <div className="material-list">
-              <h3 className="font-body text-xs tracking-luxury uppercase text-oggi-gold mb-8">
+              <h3 className="font-body text-xs tracking-luxury uppercase text-oggi-accent mb-8">
                 Our Materials
               </h3>
               <div className="flex flex-col gap-0">
@@ -196,14 +196,14 @@ export default function Craftsmanship() {
                       <span className="font-body text-xs tracking-luxury uppercase text-oggi-muted block mb-1">
                         {mat.origin}
                       </span>
-                      <h4 className="font-display text-xl font-light text-oggi-white group-hover:text-oggi-gold transition-colors duration-300">
+                      <h4 className="font-display text-xl font-black text-oggi-white group-hover:text-oggi-accent transition-colors duration-300">
                         {mat.name}
                       </h4>
                     </div>
                     <div className="text-right">
                       <p className="font-body text-sm text-oggi-subtle">{mat.description}</p>
                     </div>
-                    <span className="text-oggi-gold opacity-0 group-hover:opacity-100 transition-opacity duration-200 ml-4">
+                    <span className="text-oggi-accent opacity-0 group-hover:opacity-100 transition-opacity duration-200 ml-4">
                       →
                     </span>
                   </motion.div>

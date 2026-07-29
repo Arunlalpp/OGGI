@@ -99,7 +99,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
 
         {/* Badge */}
         {product.badge && (
-          <span className="absolute top-4 left-4 glass-gold px-3 py-1 text-oggi-gold font-body text-xs tracking-luxury uppercase rounded-full z-10">
+          <span className="absolute top-4 left-4 glass-accent px-3 py-1 text-oggi-accent font-body text-xs tracking-luxury uppercase rounded-full z-10">
             {product.badge}
           </span>
         )}
@@ -108,10 +108,10 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         <button
           onClick={() => setWishlisted(!wishlisted)}
           aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-          className="absolute top-4 right-4 z-10 p-2 glass rounded-full text-oggi-white hover:text-oggi-gold transition-colors duration-200"
+          className="absolute top-4 right-4 z-10 p-2 glass rounded-full text-oggi-white hover:text-oggi-accent transition-colors duration-200"
         >
           {wishlisted ? (
-            <RiHeartFill size={16} className="text-oggi-gold" />
+            <RiHeartFill size={16} className="text-oggi-accent" />
           ) : (
             <RiHeartLine size={16} />
           )}
@@ -123,7 +123,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
           whileHover={{ opacity: 1, y: 0 }}
           className="absolute bottom-0 left-0 right-0 p-4 z-10 opacity-0 group-hover:opacity-100 transition-all duration-300"
         >
-          <button className="w-full py-3 bg-oggi-gold text-oggi-black font-body text-xs tracking-luxury uppercase font-medium rounded-xl hover:bg-oggi-gold-light transition-colors duration-200">
+          <button className="w-full py-3 bg-oggi-accent text-oggi-white font-body text-xs tracking-luxury uppercase font-medium rounded-xl hover:bg-oggi-accent-light transition-colors duration-200">
             Quick Add
           </button>
         </motion.div>
@@ -193,15 +193,15 @@ export default function Products() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div className="products-title">
             <div className="flex items-center gap-4 mb-6">
-              <span className="w-6 h-px bg-oggi-gold" />
-              <span className="font-body text-xs tracking-luxury uppercase text-oggi-gold">
+              <span className="w-6 h-px bg-oggi-accent" />
+              <span className="font-body text-xs tracking-luxury uppercase text-oggi-accent">
                 Featured
               </span>
             </div>
-            <h2 className="font-display font-light text-[clamp(2.5rem,6vw,5rem)] leading-display tracking-hero text-oggi-white">
+            <h2 className="font-display font-black text-[clamp(2.5rem,6vw,5rem)] leading-display tracking-hero uppercase text-oggi-white">
               Curated
               <br />
-              <span className="text-gradient-gold">Picks</span>
+              <span className="text-gradient-accent">Picks</span>
             </h2>
           </div>
           <div className="flex gap-3">
@@ -210,8 +210,8 @@ export default function Products() {
                 key={filter}
                 className={`px-5 py-2 text-xs font-body tracking-luxury uppercase rounded-full border transition-all duration-200 ${
                   filter === 'All'
-                    ? 'bg-oggi-gold text-oggi-black border-oggi-gold'
-                    : 'border-oggi-border text-oggi-muted hover:border-oggi-gold hover:text-oggi-gold'
+                    ? 'bg-oggi-accent text-oggi-white border-oggi-accent'
+                    : 'border-oggi-border text-oggi-muted hover:border-oggi-accent hover:text-oggi-accent'
                 }`}
               >
                 {filter}
@@ -232,10 +232,10 @@ export default function Products() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="group flex items-center gap-4 px-12 py-4 border border-oggi-border text-oggi-subtle hover:border-oggi-gold hover:text-oggi-gold font-body text-sm tracking-luxury uppercase transition-all duration-300 rounded-full"
+            className="group flex items-center gap-4 px-12 py-4 border border-oggi-border text-oggi-subtle hover:border-oggi-accent hover:text-oggi-accent font-body text-sm tracking-luxury uppercase transition-all duration-300 rounded-full"
           >
             View All Products
-            <span className="w-0 h-px bg-oggi-gold group-hover:w-8 transition-all duration-300" />
+            <span className="w-0 h-px bg-oggi-accent group-hover:w-8 transition-all duration-300" />
           </motion.button>
         </div>
       </div>

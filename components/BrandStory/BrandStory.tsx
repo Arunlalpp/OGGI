@@ -112,7 +112,7 @@ export default function BrandStory() {
       <div className="max-w-[1600px] mx-auto px-6 md:px-12">
         {/* Section header */}
         <div className="flex items-center gap-4 mb-20">
-          <span className="font-body text-xs tracking-luxury uppercase text-oggi-gold">Our Story</span>
+          <span className="font-body text-xs tracking-luxury uppercase text-oggi-accent">Our Story</span>
           <span className="flex-1 h-px bg-oggi-border" />
         </div>
 
@@ -135,16 +135,16 @@ export default function BrandStory() {
           <div className="flex flex-col gap-24 pt-8 lg:pt-0">
             {storyPanels.map((panel) => (
               <div key={panel.label} className="story-panel">
-                <span className="panel-label font-body text-xs tracking-luxury uppercase text-oggi-gold block mb-6 opacity-0">
+                <span className="panel-label font-body text-xs tracking-luxury uppercase text-oggi-accent block mb-6 opacity-0">
                   {panel.label}
                 </span>
                 <h2
-                  className="panel-title font-display font-light text-[clamp(2.5rem,5vw,4.5rem)] leading-display tracking-hero text-oggi-white mb-8 opacity-0"
+                  className="panel-title font-display font-black text-[clamp(2.5rem,5vw,4.5rem)] leading-display tracking-hero uppercase text-oggi-white mb-8 opacity-0"
                   style={{ whiteSpace: 'pre-line' }}
                 >
                   {panel.title}
                 </h2>
-                <div className="panel-line h-px bg-oggi-gold/30 mb-8 origin-left scale-x-0" />
+                <div className="panel-line h-px bg-oggi-accent/30 mb-8 origin-left scale-x-0" />
                 <p className="panel-body font-body text-oggi-subtle leading-relaxed text-base md:text-lg opacity-0">
                   {panel.body}
                 </p>
@@ -154,17 +154,17 @@ export default function BrandStory() {
             {/* Brand since tag */}
             <div className="flex items-center gap-6 pt-8">
               <div className="text-center">
-                <span className="font-display text-5xl font-light text-gradient-gold">1995</span>
+                <span className="font-display text-5xl font-black text-gradient-accent">1995</span>
                 <p className="font-body text-xs tracking-luxury uppercase text-oggi-muted mt-1">Founded</p>
               </div>
               <div className="w-px h-16 bg-oggi-border" />
               <div className="text-center">
-                <span className="font-display text-5xl font-light text-gradient-gold">200+</span>
+                <span className="font-display text-5xl font-black text-gradient-accent">200+</span>
                 <p className="font-body text-xs tracking-luxury uppercase text-oggi-muted mt-1">Stores</p>
               </div>
               <div className="w-px h-16 bg-oggi-border" />
               <div className="text-center">
-                <span className="font-display text-5xl font-light text-gradient-gold">30+</span>
+                <span className="font-display text-5xl font-black text-gradient-accent">30+</span>
                 <p className="font-body text-xs tracking-luxury uppercase text-oggi-muted mt-1">Cities</p>
               </div>
             </div>

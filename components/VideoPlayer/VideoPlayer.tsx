@@ -15,6 +15,10 @@ interface VideoPlayerProps {
   objectFit?: 'cover' | 'contain';
   overlay?: React.ReactNode;
   onLoad?: () => void;
+  /** Skip the IntersectionObserver visibility gate and just keep playing —
+   * for cards inside a transform-scrubbed track where visibility can read
+   * as transiently false during the scrub's settle. */
+  alwaysPlay?: boolean;
 }
 
 export default function VideoPlayer({
@@ -28,11 +32,12 @@ export default function VideoPlayer({
   objectFit = 'cover',
   overlay,
   onLoad,
+  alwaysPlay = false,
 }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  useVideoPlayback(videoRef);
+  useVideoPlayback(videoRef, { alwaysPlay });
 
   useEffect(() => {
     const video = videoRef.current;
@@ -42,6 +47,13 @@ export default function VideoPlayer({
       setIsLoaded(true);
       onLoad?.();
     };
+
+    // Data may already be available (cache/fast load) before this listener
+    // attaches, in which case 'loadeddata' has already fired and would
+    // otherwise never be caught.
+    if (video.readyState >= 2) {
+      handleLoaded();
+    }
 
     video.addEventListener('loadeddata', handleLoaded);
     return () => video.removeEventListener('loadeddata', handleLoaded);

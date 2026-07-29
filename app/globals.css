@@ -1,184 +1,213 @@
 @import "tailwindcss";
 
 @theme {
-  --color-oggi-black: #0a0a0a;
-  --color-oggi-dark: #111111;
-  --color-oggi-charcoal: #1a1a1a;
-  --color-oggi-surface: #1f1f1f;
-  --color-oggi-border: #2a2a2a;
-  --color-oggi-muted: #666666;
-  --color-oggi-subtle: #999999;
-  --color-oggi-light: #e5e5e5;
-  --color-oggi-white: #f5f5f5;
-  --color-oggi-gold: #c9a96e;
-  --color-oggi-gold-light: #e8c99a;
-  --color-oggi-accent: #8b6914;
+    --color-oggi-black: #0a0a0a;
+    --color-oggi-dark: #111111;
+    --color-oggi-charcoal: #1a1a1a;
+    --color-oggi-surface: #1f1f1f;
+    --color-oggi-border: #2a2a2a;
+    --color-oggi-muted: #666666;
+    --color-oggi-subtle: #999999;
+    --color-oggi-light: #e5e5e5;
+    --color-oggi-white: #f5f5f5;
+    --color-oggi-accent: #4169e1;
+    --color-oggi-accent-light: #7b93ea;
+    --color-oggi-accent-dim: #16234a;
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-cormorant);
-  --font-body: var(--font-inter);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+    --font-display: var(--font-big-shoulders);
+    --font-body: var(--font-poppins);
 
-  --spacing-section: 8rem;
-  --radius-card: 1.25rem;
+    --spacing-section: 8rem;
+    --radius-card: 1.25rem;
 
-  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-premium: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --ease-snap: cubic-bezier(0.19, 1, 0.22, 1);
+    --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-premium: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-snap: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@layer base {
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
 
-html {
-  scroll-behavior: auto;
-  overflow-x: hidden;
-}
+    html {
+        scroll-behavior: auto;
+        overflow-x: clip;
+    }
 
-body {
-  background: #0a0a0a;
-  color: #f5f5f5;
-  font-family: var(--font-body), 'Inter', system-ui, sans-serif;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    body {
+        background: #0a0a0a;
+        color: #f5f5f5;
+        font-family: var(--font-body), 'Poppins', system-ui, sans-serif;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 3px;
+    width: 3px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+    background: #0a0a0a;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #c9a96e;
-  border-radius: 2px;
+    background: #4169e1;
+    border-radius: 2px;
 }
 
 /* Selection */
 ::selection {
-  background: rgba(201, 169, 110, 0.3);
-  color: #f5f5f5;
+    background: rgba(65, 105, 225, 0.3);
+    color: #f5f5f5;
 }
 
 /* GSAP will control animations — hide elements initially */
 .gsap-init-hidden {
-  opacity: 0;
-  visibility: hidden;
+    opacity: 0;
+    visibility: hidden;
 }
 
 /* Smooth video rendering */
-video {
-  display: block;
-  max-width: 100%;
+@layer base {
+    video {
+        display: block;
+        max-width: 100%;
+    }
 }
 
 /* Premium glass */
 .glass {
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.glass-gold {
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  background: rgba(201, 169, 110, 0.06);
-  border: 1px solid rgba(201, 169, 110, 0.2);
+.glass-accent {
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(65, 105, 225, 0.06);
+    border: 1px solid rgba(65, 105, 225, 0.2);
 }
 
 /* Text gradient */
-.text-gradient-gold {
-  background: linear-gradient(135deg, #c9a96e 0%, #e8c99a 50%, #c9a96e 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.text-gradient-accent {
+    background: linear-gradient(135deg, #4169e1 0%, #7b93ea 50%, #4169e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .text-gradient-white {
-  background: linear-gradient(180deg, #ffffff 0%, #c0c0c0 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+    background: linear-gradient(180deg, #ffffff 0%, #c0c0c0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 /* Clip path animations */
 .clip-reveal {
-  clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 100% 0 0);
 }
 
 .clip-reveal-bottom {
-  clip-path: inset(100% 0 0 0);
+    clip-path: inset(100% 0 0 0);
 }
 
 /* Noise texture overlay */
 .noise::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 1;
-  mix-blend-mode: overlay;
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: overlay;
 }
 
 /* Premium border animations */
 @keyframes border-shimmer {
-  0% { background-position: -200% center; }
-  100% { background-position: 200% center; }
+    0% {
+        background-position: -200% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
 }
 
 .border-shimmer {
-  background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.4), transparent);
-  background-size: 200% 100%;
-  animation: border-shimmer 3s linear infinite;
+    background: linear-gradient(90deg, transparent, rgba(65, 105, 225, 0.4), transparent);
+    background-size: 200% 100%;
+    animation: border-shimmer 3s linear infinite;
 }
 
 /* Cursor */
 .custom-cursor {
-  pointer-events: none;
-  position: fixed;
-  z-index: 9999;
-  mix-blend-mode: difference;
+    pointer-events: none;
+    position: fixed;
+    z-index: 9999;
+    mix-blend-mode: difference;
 }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 /* Hide cursor on touch devices */
 @media (hover: none) {
-  .custom-cursor { display: none; }
+    .custom-cursor {
+        display: none;
+    }
 }
 
 /* Cinematic letter spacing */
-.tracking-luxury { letter-spacing: 0.25em; }
-.tracking-display { letter-spacing: -0.03em; }
-.tracking-hero { letter-spacing: -0.04em; }
+.tracking-luxury {
+    letter-spacing: 0.25em;
+}
+
+.tracking-display {
+    letter-spacing: -0.03em;
+}
+
+.tracking-hero {
+    letter-spacing: -0.04em;
+}
 
 /* Line heights */
-.leading-display { line-height: 0.9; }
-.leading-hero { line-height: 0.88; }
+.leading-display {
+    line-height: 0.9;
+}
+
+.leading-hero {
+    line-height: 0.88;
+}
 
 /* Section spacing */
 .section-padding {
-  padding-top: 8rem;
-  padding-bottom: 8rem;
+    padding-top: 8rem;
+    padding-bottom: 8rem;
 }
 
 @media (max-width: 768px) {
-  .section-padding {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
-  }
+    .section-padding {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
 }

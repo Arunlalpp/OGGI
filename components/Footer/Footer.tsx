@@ -23,7 +23,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 mb-16">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <Link href="/" className="font-display text-3xl font-light tracking-[0.3em] text-oggi-white block mb-6">
+            <Link href="/" className="font-display text-3xl font-black tracking-tight text-oggi-white block mb-6">
               OGGI
             </Link>
             <p className="font-body text-sm text-oggi-muted leading-relaxed mb-8 max-w-xs">
@@ -36,7 +36,7 @@ export default function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="w-10 h-10 glass rounded-full flex items-center justify-center text-oggi-muted hover:text-oggi-gold hover:border-oggi-gold/30 transition-all duration-200"
+                  className="w-10 h-10 glass rounded-full flex items-center justify-center text-oggi-muted hover:text-oggi-accent hover:border-oggi-accent/30 transition-all duration-200"
                 >
                   <Icon size={16} />
                 </a>
@@ -47,7 +47,7 @@ export default function Footer() {
           {/* Link Columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h3 className="font-body text-xs tracking-luxury uppercase text-oggi-gold mb-6">
+              <h3 className="font-body text-xs tracking-luxury uppercase text-oggi-accent mb-6">
                 {category}
               </h3>
               <ul className="flex flex-col gap-3">
@@ -93,7 +93,7 @@ export default function Footer() {
       {/* Big OGGI watermark */}
       <div className="relative overflow-hidden border-t border-oggi-border">
         <div
-          className="font-display font-light text-[20vw] leading-none tracking-hero text-oggi-border text-center py-4 select-none"
+          className="font-display font-black text-[20vw] leading-none tracking-hero uppercase text-oggi-border text-center py-4 select-none"
           aria-hidden="true"
         >
           OGGI

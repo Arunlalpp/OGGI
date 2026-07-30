@@ -84,11 +84,11 @@ export default function CTA() {
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen section-padding px-6">
         {/* Tag */}
         <div className="flex items-center gap-4 mb-10">
-          <span className="w-12 h-px bg-oggi-accent" />
-          <span className="font-body text-xs tracking-luxury uppercase text-oggi-accent">
+          <span className="w-12 h-px bg-oggi-white/30" />
+          <span className="font-body text-xs tracking-luxury uppercase text-oggi-subtle">
             Join the OGGI World
           </span>
-          <span className="w-12 h-px bg-oggi-accent" />
+          <span className="w-12 h-px bg-oggi-white/30" />
         </div>
 
         {/* Headline */}
@@ -148,11 +148,11 @@ export default function CTA() {
         {/* Store Locator */}
         <motion.button
           whileHover={{ y: -2 }}
-          className="flex items-center gap-3 text-sm font-body tracking-luxury uppercase text-oggi-subtle hover:text-oggi-accent transition-colors duration-300 group"
+          className="flex items-center gap-3 text-sm font-body tracking-luxury uppercase text-oggi-subtle hover:text-oggi-white transition-colors duration-300 group"
         >
-          <RiMapPinLine size={16} className="text-oggi-accent" />
+          <RiMapPinLine size={16} className="text-oggi-white" />
           Find a Store Near You
-          <span className="w-0 group-hover:w-6 h-px bg-oggi-accent transition-all duration-300" />
+          <span className="w-0 group-hover:w-6 h-px bg-oggi-white/40 transition-all duration-300" />
         </motion.button>
       </div>
     </section>

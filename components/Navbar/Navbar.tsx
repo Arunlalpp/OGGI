@@ -72,7 +72,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="font-display text-2xl md:text-3xl font-black tracking-tight text-oggi-white hover:text-oggi-accent transition-colors duration-300"
+            className="font-display text-2xl md:text-3xl font-black tracking-tight text-oggi-white hover:text-oggi-subtle transition-colors duration-300"
           >
             OGGI
           </Link>
@@ -135,7 +135,7 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.1 + 0.2, duration: 0.5 }}
                   onClick={() => scrollToSection(link.href)}
-                  className="font-display text-4xl font-black tracking-display text-oggi-white hover:text-oggi-accent transition-colors duration-300"
+                  className="font-display text-4xl font-black tracking-display text-oggi-white hover:text-oggi-subtle transition-colors duration-300"
                 >
                   {link.label}
                 </motion.button>
@@ -147,9 +147,9 @@ export default function Navbar() {
               transition={{ delay: 0.6 }}
               className="absolute bottom-16 flex items-center gap-2"
             >
-              <span className="w-8 h-px bg-oggi-accent" />
-              <span className="text-oggi-accent font-body text-xs tracking-luxury uppercase">Since 1995</span>
-              <span className="w-8 h-px bg-oggi-accent" />
+              <span className="w-8 h-px bg-oggi-white/30" />
+              <span className="text-oggi-subtle font-body text-xs tracking-luxury uppercase">Since 1995</span>
+              <span className="w-8 h-px bg-oggi-white/30" />
             </motion.div>
           </motion.div>
         )}

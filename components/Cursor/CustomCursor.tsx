@@ -88,12 +88,12 @@ export default function CustomCursor() {
     <>
       <div
         ref={cursorRef}
-        className="custom-cursor fixed top-0 left-0 w-3 h-3 rounded-full bg-oggi-accent -translate-x-1/2 -translate-y-1/2 z-[9999]"
+        className="custom-cursor fixed top-0 left-0 w-3 h-3 rounded-full bg-oggi-white -translate-x-1/2 -translate-y-1/2 z-[9999]"
         style={{ willChange: 'transform' }}
       />
       <div
         ref={followerRef}
-        className="custom-cursor fixed top-0 left-0 w-8 h-8 rounded-full border border-oggi-accent/40 -translate-x-1/2 -translate-y-1/2 z-[9998]"
+        className="custom-cursor fixed top-0 left-0 w-8 h-8 rounded-full border border-oggi-white/40 -translate-x-1/2 -translate-y-1/2 z-[9998]"
         style={{ willChange: 'transform' }}
       />
     </>

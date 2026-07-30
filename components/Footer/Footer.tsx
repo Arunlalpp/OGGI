@@ -36,7 +36,7 @@ export default function Footer() {
                   key={label}
                   href={href}
                   aria-label={label}
-                  className="w-10 h-10 glass rounded-full flex items-center justify-center text-oggi-muted hover:text-oggi-accent hover:border-oggi-accent/30 transition-all duration-200"
+                  className="w-10 h-10 glass rounded-full flex items-center justify-center text-oggi-muted hover:text-oggi-white hover:border-oggi-white/20 transition-all duration-200"
                 >
                   <Icon size={16} />
                 </a>
@@ -47,7 +47,7 @@ export default function Footer() {
           {/* Link Columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h3 className="font-body text-xs tracking-luxury uppercase text-oggi-accent mb-6">
+              <h3 className="font-body text-xs tracking-luxury uppercase text-oggi-subtle mb-6">
                 {category}
               </h3>
               <ul className="flex flex-col gap-3">

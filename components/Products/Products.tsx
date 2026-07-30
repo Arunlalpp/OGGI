@@ -16,7 +16,7 @@ interface Product {
   price: string;
   originalPrice?: string;
   badge?: string;
-  gradient: string;
+  image: string;
   featured?: boolean;
 }
 
@@ -28,7 +28,7 @@ const products: Product[] = [
     price: '₹8,990',
     originalPrice: '₹12,990',
     badge: 'New',
-    gradient: 'from-stone-700 via-stone-600 to-stone-800',
+    image: '/images/gallery/gallery-2.jpg',
     featured: true,
   },
   {
@@ -36,7 +36,7 @@ const products: Product[] = [
     name: 'Executive Slim Chinos',
     category: 'Trousers',
     price: '₹3,490',
-    gradient: 'from-zinc-700 via-zinc-600 to-zinc-800',
+    image: '/images/collection-2.jpg',
   },
   {
     id: 3,
@@ -44,7 +44,7 @@ const products: Product[] = [
     category: 'Casual',
     price: '₹2,990',
     badge: 'Bestseller',
-    gradient: 'from-slate-700 via-slate-600 to-slate-800',
+    image: '/images/hero-poster.jpg',
   },
   {
     id: 4,
@@ -52,7 +52,7 @@ const products: Product[] = [
     category: 'Ethnic Fusion',
     price: '₹5,990',
     originalPrice: '₹7,990',
-    gradient: 'from-amber-800 via-amber-700 to-amber-900',
+    image: '/images/gallery/gallery-4.jpg',
     featured: true,
   },
   {
@@ -60,7 +60,7 @@ const products: Product[] = [
     name: 'The Oxford Shirt',
     category: 'Formal',
     price: '₹2,490',
-    gradient: 'from-blue-900 via-blue-800 to-blue-950',
+    image: '/images/collection-1.jpg',
   },
   {
     id: 6,
@@ -68,7 +68,7 @@ const products: Product[] = [
     category: 'Casual',
     price: '₹3,990',
     badge: 'Trending',
-    gradient: 'from-neutral-700 via-neutral-600 to-neutral-800',
+    image: '/images/collection-4.jpg',
   },
 ];
 
@@ -84,22 +84,25 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
       className={`group relative ${product.featured ? 'row-span-2' : ''}`}
     >
       <div className="relative overflow-hidden rounded-2xl bg-oggi-charcoal cursor-pointer">
-        {/* Product Image Placeholder with gradient */}
+        {/* Product Image */}
         <div
-          className={`w-full bg-gradient-to-br ${product.gradient} transition-transform duration-700 group-hover:scale-105`}
+          className="relative w-full overflow-hidden"
           style={{ height: product.featured ? '520px' : '360px' }}
         >
-          {/* Simulated product visual */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-24 h-32 md:w-32 md:h-44 bg-white/10 rounded-lg backdrop-blur-sm border border-white/10" />
-          </div>
+          <img
+            src={product.image}
+            alt={product.name}
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-black/15" />
           {/* Shine effect */}
-          <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </div>
 
         {/* Badge */}
         {product.badge && (
-          <span className="absolute top-4 left-4 glass-accent px-3 py-1 text-oggi-accent font-body text-xs tracking-luxury uppercase rounded-full z-10">
+          <span className="absolute top-4 left-4 glass px-3 py-1 text-oggi-white font-body text-xs tracking-luxury uppercase rounded-full z-10">
             {product.badge}
           </span>
         )}
@@ -108,7 +111,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         <button
           onClick={() => setWishlisted(!wishlisted)}
           aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-          className="absolute top-4 right-4 z-10 p-2 glass rounded-full text-oggi-white hover:text-oggi-accent transition-colors duration-200"
+          className="absolute top-4 right-4 z-10 p-2 glass rounded-full text-oggi-white transition-colors duration-200"
         >
           {wishlisted ? (
             <RiHeartFill size={16} className="text-oggi-accent" />
@@ -193,8 +196,8 @@ export default function Products() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div className="products-title">
             <div className="flex items-center gap-4 mb-6">
-              <span className="w-6 h-px bg-oggi-accent" />
-              <span className="font-body text-xs tracking-luxury uppercase text-oggi-accent">
+              <span className="w-6 h-px bg-oggi-white/30" />
+              <span className="font-body text-xs tracking-luxury uppercase text-oggi-subtle">
                 Featured
               </span>
             </div>
@@ -211,7 +214,7 @@ export default function Products() {
                 className={`px-5 py-2 text-xs font-body tracking-luxury uppercase rounded-full border transition-all duration-200 ${
                   filter === 'All'
                     ? 'bg-oggi-accent text-oggi-white border-oggi-accent'
-                    : 'border-oggi-border text-oggi-muted hover:border-oggi-accent hover:text-oggi-accent'
+                    : 'border-oggi-border text-oggi-muted hover:border-oggi-white hover:text-oggi-white'
                 }`}
               >
                 {filter}
@@ -232,10 +235,10 @@ export default function Products() {
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="group flex items-center gap-4 px-12 py-4 border border-oggi-border text-oggi-subtle hover:border-oggi-accent hover:text-oggi-accent font-body text-sm tracking-luxury uppercase transition-all duration-300 rounded-full"
+            className="group flex items-center gap-4 px-12 py-4 border border-oggi-border text-oggi-subtle hover:border-oggi-white hover:text-oggi-white font-body text-sm tracking-luxury uppercase transition-all duration-300 rounded-full"
           >
             View All Products
-            <span className="w-0 h-px bg-oggi-accent group-hover:w-8 transition-all duration-300" />
+            <span className="w-0 h-px bg-oggi-white/40 group-hover:w-8 transition-all duration-300" />
           </motion.button>
         </div>
       </div>

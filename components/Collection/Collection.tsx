@@ -111,8 +111,8 @@ export default function Collection() {
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
                     <div>
                         <div className="flex items-center gap-4 mb-6">
-                            <span className="w-6 h-px bg-oggi-accent" />
-                            <span className="font-body text-xs tracking-luxury uppercase text-oggi-accent">
+                            <span className="w-6 h-px bg-oggi-white/30" />
+                            <span className="font-body text-xs tracking-luxury uppercase text-oggi-subtle">
                                 Collections 2025
                             </span>
                         </div>
@@ -128,13 +128,13 @@ export default function Collection() {
                 </div>
             </div>
 
-            {/* Cards Track */}
-            <div className="overflow-hidden">
+            {/* Cards Track — below lg, native swipe with snap; at lg+, GSAP pin+scrub takes over */}
+            <div className="overflow-x-auto lg:overflow-hidden snap-x snap-mandatory lg:snap-none overscroll-x-contain">
                 <div className="collection-track flex gap-6 px-6 md:px-12 pb-24" style={{ width: 'max-content' }}>
                     {collections.map((col) => (
                         <div
                             key={col.id}
-                            className="collection-card relative flex-shrink-0 w-[85vw] md:w-[55vw] lg:w-[40vw] h-[70vh] min-h-[500px] overflow-hidden rounded-2xl group"
+                            className="collection-card snap-start relative flex-shrink-0 w-[85vw] md:w-[55vw] lg:w-[40vw] h-[70vh] min-h-[500px] overflow-hidden rounded-2xl group"
                         >
                             {/* Video */}
                             <VideoPlayer
@@ -155,7 +155,7 @@ export default function Collection() {
                                 transition={{ delay: 0.3 }}
                                 className="absolute top-6 left-6 z-20"
                             >
-                                <span className="glass-accent px-4 py-1.5 text-oggi-accent font-body text-xs tracking-luxury uppercase rounded-full">
+                                <span className="glass px-4 py-1.5 text-oggi-white font-body text-xs tracking-luxury uppercase rounded-full">
                                     {col.tag}
                                 </span>
                             </motion.div>
@@ -176,10 +176,10 @@ export default function Collection() {
                                 </p>
                                 <motion.button
                                     whileHover={{ x: 6 }}
-                                    className="flex items-center gap-3 text-sm font-body tracking-luxury uppercase text-oggi-accent group"
+                                    className="flex items-center gap-3 text-sm font-body tracking-luxury uppercase text-oggi-white group"
                                 >
                                     <span>Shop Collection</span>
-                                    <span className="w-6 h-px bg-oggi-accent group-hover:w-10 transition-all duration-300" />
+                                    <span className="w-6 h-px bg-oggi-white/40 group-hover:w-10 transition-all duration-300" />
                                 </motion.button>
                             </div>
                         </div>

@@ -11,17 +11,23 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function Hero() {
     const sectionRef = useRef<HTMLElement>(null);
-    const desktopVideoRef = useRef<HTMLVideoElement>(null);
-    const mobileVideoRef = useRef<HTMLVideoElement>(null);
+    const videoRef = useRef<HTMLVideoElement>(null);
     const overlayRef = useRef<HTMLDivElement>(null);
     const fillRef = useRef<HTMLSpanElement>(null);
     const headlineRef = useRef<HTMLDivElement>(null);
     const subtitleRef = useRef<HTMLParagraphElement>(null);
     const ctaRef = useRef<HTMLDivElement>(null);
-    const [reduced, setReduced] = useState(false);
+    // Scroll-scrubbing a 400vh pinned video is a desktop-mouse enhancement —
+    // on touch devices (phones, tablets) and reduced-motion it's replaced by
+    // a normal lightweight autoplay hero. This also means only one video
+    // variant is ever mounted, instead of downloading both.
+    const [simpleMode, setSimpleMode] = useState<boolean | null>(null);
 
     useEffect(() => {
-        setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isTouch = window.matchMedia('(pointer: coarse)').matches;
+        const isNarrow = window.matchMedia('(max-width: 767px)').matches;
+        setSimpleMode(reduced || isTouch || isNarrow);
     }, []);
 
     // Content fades out over the first 16% of scroll so the video takes over.
@@ -35,23 +41,27 @@ export default function Hero() {
         if (fillRef.current) fillRef.current.style.width = `${(p * 100).toFixed(2)}%`;
     }, []);
 
-    useScrollScrub({ trigger: sectionRef, video: desktopVideoRef, enabled: !reduced, ease: 1, onProgress });
-    useScrollScrub({ trigger: sectionRef, video: mobileVideoRef, enabled: !reduced, ease: 1 });
+    useScrollScrub({
+        trigger: sectionRef,
+        video: videoRef,
+        enabled: simpleMode === false,
+        ease: 1,
+        onProgress,
+    });
 
-    // Reduced motion: quiet autoplay loop instead of scroll-scrubbing.
+    // Simple mode: quiet autoplay loop instead of scroll-scrubbing.
     useEffect(() => {
-        if (!reduced) return;
-        [desktopVideoRef.current, mobileVideoRef.current].forEach((v) => {
-            if (!v) return;
-            v.loop = true;
-            v.muted = true;
-            v.play().catch(() => undefined);
-        });
-    }, [reduced]);
+        if (!simpleMode) return;
+        const v = videoRef.current;
+        if (!v) return;
+        v.loop = true;
+        v.muted = true;
+        v.play().catch(() => undefined);
+    }, [simpleMode]);
 
     // Intro reveal: plays once on mount, independent of scroll.
     useEffect(() => {
-        if (reduced) return;
+        if (simpleMode === null) return;
 
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({ delay: 0.3 });
@@ -81,44 +91,40 @@ export default function Hero() {
         }, sectionRef);
 
         return () => ctx.revert();
-    }, [reduced]);
+    }, [simpleMode]);
+
+    // Avoid a hydration flash: render the simple layout on the server/first
+    // paint, then switch once the client has measured the real viewport.
+    const useScrub = simpleMode === false;
 
     return (
         <section
             ref={sectionRef}
             id="top"
             aria-label="Watch the OGGI story come together"
-            className={reduced ? 'relative w-full h-screen min-h-[600px]' : 'relative w-full h-[400vh]'}
+            className={useScrub ? 'relative w-full h-[400vh]' : 'relative w-full h-screen min-h-[600px]'}
         >
             <div
                 className={
-                    reduced
-                        ? 'relative w-full h-screen min-h-[600px] overflow-hidden'
-                        : 'sticky top-0 w-full h-screen overflow-hidden'
+                    useScrub
+                        ? 'sticky top-0 w-full h-screen overflow-hidden'
+                        : 'relative w-full h-screen min-h-[600px] overflow-hidden'
                 }
             >
-                {/* Scroll-scrubbed video (responsive: desktop vs mobile shoot) */}
+                {/* Hero video — desktop gets the scroll-scrubbed cinematic cut,
+                    touch/mobile gets a normal lightweight autoplay loop. */}
                 <video
-                    ref={desktopVideoRef}
-                    poster="/images/hero-poster.jpg"
+                    ref={videoRef}
+                    poster={useScrub ? '/images/hero-poster.jpg' : '/images/hero-poster-mobile.jpg'}
                     muted
                     playsInline
-                    preload="auto"
+                    preload={simpleMode === null ? 'none' : 'auto'}
                     disablePictureInPicture
-                    className="hidden md:block absolute inset-0 w-full h-full object-cover"
+                    className="absolute inset-0 w-full h-full object-cover"
                 >
-                    <source src="/videos/hero-desktop.mp4" type="video/mp4" />
-                </video>
-                <video
-                    ref={mobileVideoRef}
-                    poster="/images/hero-poster-mobile.jpg"
-                    muted
-                    playsInline
-                    preload="auto"
-                    disablePictureInPicture
-                    className="block md:hidden absolute inset-0 w-full h-full object-cover"
-                >
-                    <source src="/videos/hero-mobile.mp4" type="video/mp4" />
+                    {simpleMode !== null && (
+                        <source src={useScrub ? '/videos/hero-desktop.mp4' : '/videos/hero-mobile.mp4'} type="video/mp4" />
+                    )}
                 </video>
 
                 {/* Gradient overlays */}
@@ -137,8 +143,8 @@ export default function Hero() {
                         transition={{ delay: 0.8, duration: 0.6 }}
                         className="flex items-center gap-3 mb-4 md:mb-8"
                     >
-                        <span className="w-10 h-px bg-oggi-accent" />
-                        <span className="text-oggi-accent font-body text-xs tracking-luxury uppercase">
+                        <span className="w-10 h-px bg-oggi-white/30" />
+                        <span className="text-oggi-subtle font-body text-xs tracking-luxury uppercase">
                             New Collection 2025
                         </span>
                     </motion.div>
@@ -177,7 +183,7 @@ export default function Hero() {
                             <span className="absolute inset-0 bg-oggi-accent-light transform -translate-x-full group-hover:translate-x-0 transition-transform duration-400 ease-out" />
                         </button>
                         <button className="group flex items-center gap-3 text-sm font-body tracking-luxury uppercase text-oggi-subtle hover:text-oggi-white transition-colors duration-300">
-                            <span className="w-8 h-px bg-oggi-accent group-hover:w-12 transition-all duration-300" />
+                            <span className="w-8 h-px bg-oggi-white/40 group-hover:w-12 transition-all duration-300" />
                             Watch Story
                         </button>
                     </div>
@@ -190,24 +196,24 @@ export default function Hero() {
                         >
                             oggi.in
                         </span>
-                        <span className="w-px h-16 bg-gradient-to-b from-oggi-accent/50 to-transparent" />
+                        <span className="w-px h-16 bg-gradient-to-b from-oggi-white/30 to-transparent" />
                     </div>
                 </div>
 
                 {/* Scrub HUD — communicates that scrolling drives the video */}
-                {!reduced && (
+                {useScrub && (
                     <div
                         aria-hidden
                         className="absolute inset-x-6 bottom-8 z-20 mx-auto flex max-w-[1600px] items-center gap-3 font-body text-[10px] uppercase tracking-luxury text-oggi-subtle md:inset-x-16 lg:inset-x-24"
                     >
                         <span className="relative h-px flex-1 overflow-hidden bg-oggi-border">
-                            <span ref={fillRef} className="absolute inset-y-0 left-0 w-0 bg-oggi-accent" />
+                            <span ref={fillRef} className="absolute inset-y-0 left-0 w-0 bg-oggi-white" />
                         </span>
                         <span className="whitespace-nowrap">Scroll to reveal</span>
                     </div>
                 )}
 
-                {reduced && (
+                {!useScrub && simpleMode !== null && (
                     <motion.div
                         className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-oggi-subtle/60"
                         animate={{ y: [0, 8, 0] }}

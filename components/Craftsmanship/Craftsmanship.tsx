@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { motion } from 'framer-motion';
@@ -19,43 +19,68 @@ export default function Craftsmanship() {
   const sectionRef = useRef<HTMLElement>(null);
   const textBlockRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<number>(0);
+  // The full-bleed pinned video reveal is a desktop-mouse enhancement — on
+  // touch devices it becomes a normal banner above the content instead, to
+  // avoid cramming everything into one pinned viewport.
+  const [simple, setSimple] = useState<boolean | null>(null);
 
   useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    const isNarrow = window.matchMedia('(max-width: 1023px)').matches;
+    setSimple(reduced || isTouch || isNarrow);
+  }, []);
+
+  useEffect(() => {
+    if (simple === null) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const ctx = gsap.context(() => {
-      // Pinned section with scroll-driven text
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: '+=200%',
-          pin: true,
-          scrub: 1,
-          anticipatePin: 1,
-          onUpdate: (self) => {
-            progressRef.current = self.progress;
-          },
-        },
-      });
-
-      // Reveal craft text lines
       const craftLines = textBlockRef.current?.querySelectorAll('.craft-line');
-      if (craftLines) {
+
+      if (simple) {
+        // Simple reveal, no pin: fade text and materials in as they scroll by.
+        if (craftLines) {
+          gsap.fromTo(
+            craftLines,
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1,
+              y: 0,
+              stagger: 0.12,
+              duration: 0.6,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: textBlockRef.current, start: 'top 80%', once: true },
+            }
+          );
+        }
+      } else {
+        // Pinned section with scroll-driven text (desktop)
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: '+=200%',
+            pin: true,
+            scrub: 1,
+            anticipatePin: 1,
+            onUpdate: (self) => {
+              progressRef.current = self.progress;
+            },
+          },
+        });
+
+        if (craftLines) {
+          tl.fromTo(craftLines, { opacity: 0.2, x: -30 }, { opacity: 1, x: 0, stagger: 0.2, ease: 'none' });
+        }
+
         tl.fromTo(
-          craftLines,
-          { opacity: 0.2, x: -30 },
-          { opacity: 1, x: 0, stagger: 0.2, ease: 'none' }
+          '.craft-video-mask',
+          { clipPath: 'inset(30% 20% 30% 20% round 24px)' },
+          { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none' },
+          0
         );
       }
-
-      // Video mask expansion
-      tl.fromTo(
-        '.craft-video-mask',
-        { clipPath: 'inset(30% 20% 30% 20% round 24px)' },
-        { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none' },
-        0
-      );
 
       // Counter numbers
       const counters = sectionRef.current?.querySelectorAll('.craft-counter');
@@ -97,7 +122,7 @@ export default function Craftsmanship() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [simple]);
 
   return (
     <section
@@ -106,10 +131,12 @@ export default function Craftsmanship() {
       className="relative bg-oggi-charcoal overflow-hidden"
       aria-label="Craftsmanship"
     >
-      {/* Full viewport container */}
-      <div className="relative w-full h-screen flex items-center">
-        {/* Background Video with mask */}
-        <div className="craft-video-mask absolute inset-0" style={{ clipPath: 'inset(30% 20% 30% 20% round 24px)' }}>
+      <div className="relative w-full flex flex-col lg:h-screen lg:flex-row lg:items-center">
+        {/* Video: normal banner on mobile/tablet, full-bleed pinned mask on desktop */}
+        <div
+          className="craft-video-mask relative w-full h-[45vh] min-h-[320px] lg:absolute lg:inset-0 lg:h-full lg:min-h-0"
+          style={{ clipPath: simple ? undefined : 'inset(30% 20% 30% 20% round 24px)' }}
+        >
           <VideoPlayer
             src="/videos/craftsmanship.mp4"
             poster="/images/craftsmanship-poster.jpg"
@@ -120,13 +147,13 @@ export default function Craftsmanship() {
         </div>
 
         {/* Content */}
-        <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 md:px-12">
+        <div className="relative z-10 w-full max-w-[1600px] mx-auto px-6 py-16 md:px-12 lg:py-0">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             {/* Left: Text */}
             <div ref={textBlockRef}>
               <div className="flex items-center gap-4 mb-10">
-                <span className="w-6 h-px bg-oggi-accent" />
-                <span className="font-body text-xs tracking-luxury uppercase text-oggi-accent">
+                <span className="w-6 h-px bg-oggi-white/30" />
+                <span className="font-body text-xs tracking-luxury uppercase text-oggi-subtle">
                   Craftsmanship
                 </span>
               </div>
@@ -157,22 +184,22 @@ export default function Craftsmanship() {
               <div className="flex gap-10">
                 <div>
                   <div className="flex items-end gap-1">
-                    <span className="craft-counter font-display text-5xl font-black text-oggi-accent" data-target="48">0</span>
-                    <span className="font-display text-2xl font-black text-oggi-accent mb-1">+</span>
+                    <span className="craft-counter font-display text-5xl font-black text-oggi-white" data-target="48">0</span>
+                    <span className="font-display text-2xl font-black text-oggi-white mb-1">+</span>
                   </div>
                   <p className="font-body text-xs tracking-luxury uppercase text-oggi-muted">QC Points</p>
                 </div>
                 <div>
                   <div className="flex items-end gap-1">
-                    <span className="craft-counter font-display text-5xl font-black text-oggi-accent" data-target="30">0</span>
-                    <span className="font-display text-2xl font-black text-oggi-accent mb-1">+</span>
+                    <span className="craft-counter font-display text-5xl font-black text-oggi-white" data-target="30">0</span>
+                    <span className="font-display text-2xl font-black text-oggi-white mb-1">+</span>
                   </div>
                   <p className="font-body text-xs tracking-luxury uppercase text-oggi-muted">Years Expertise</p>
                 </div>
                 <div>
                   <div className="flex items-end gap-1">
-                    <span className="craft-counter font-display text-5xl font-black text-oggi-accent" data-target="100">0</span>
-                    <span className="font-display text-2xl font-black text-oggi-accent mb-1">%</span>
+                    <span className="craft-counter font-display text-5xl font-black text-oggi-white" data-target="100">0</span>
+                    <span className="font-display text-2xl font-black text-oggi-white mb-1">%</span>
                   </div>
                   <p className="font-body text-xs tracking-luxury uppercase text-oggi-muted">Premium Fabric</p>
                 </div>
@@ -181,14 +208,14 @@ export default function Craftsmanship() {
 
             {/* Right: Materials */}
             <div className="material-list">
-              <h3 className="font-body text-xs tracking-luxury uppercase text-oggi-accent mb-8">
+              <h3 className="font-body text-xs tracking-luxury uppercase text-oggi-subtle mb-8">
                 Our Materials
               </h3>
               <div className="flex flex-col gap-0">
-                {materials.map((mat, i) => (
+                {materials.map((mat) => (
                   <motion.div
                     key={mat.name}
-                    className="material-item flex items-center justify-between py-5 border-b border-oggi-border/50 group cursor-pointer"
+                    className="material-item flex flex-col gap-2 py-5 border-b border-oggi-border/50 group cursor-pointer md:flex-row md:items-center md:justify-between md:gap-0"
                     whileHover={{ x: 8 }}
                     transition={{ duration: 0.2 }}
                   >
@@ -200,10 +227,10 @@ export default function Craftsmanship() {
                         {mat.name}
                       </h4>
                     </div>
-                    <div className="text-right">
+                    <div className="md:text-right">
                       <p className="font-body text-sm text-oggi-subtle">{mat.description}</p>
                     </div>
-                    <span className="text-oggi-accent opacity-0 group-hover:opacity-100 transition-opacity duration-200 ml-4">
+                    <span className="hidden text-oggi-accent opacity-0 group-hover:opacity-100 transition-opacity duration-200 ml-4 md:inline-block">
                       →
                     </span>
                   </motion.div>

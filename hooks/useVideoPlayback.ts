@@ -16,11 +16,23 @@ export function useVideoPlayback(
         // transform that keeps settling for a moment after scrolling stops —
         // IntersectionObserver can catch a transient "not intersecting" read
         // during that settle and pause the video with nothing left to resume
-        // it, even though the card ends up fully on-screen. Skip the
-        // visibility gate there and just keep it playing.
+        // it, even though the card ends up fully on-screen. Start it lazily
+        // (only once it's actually been scrolled near, so we're not fetching
+        // every card's video upfront) but never pause it again once playing.
         if (alwaysPlay) {
-            video.play().catch(() => { });
-            return;
+            const startObserver = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            video.play().catch(() => { });
+                            startObserver.disconnect();
+                        }
+                    });
+                },
+                { threshold: 0.01, rootMargin: '200px' }
+            );
+            startObserver.observe(video);
+            return () => startObserver.disconnect();
         }
 
         const observer = new IntersectionObserver(

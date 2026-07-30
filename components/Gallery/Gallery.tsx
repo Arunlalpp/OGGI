@@ -93,8 +93,8 @@ export default function Gallery() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div>
             <div className="flex items-center gap-4 mb-6">
-              <span className="w-6 h-px bg-oggi-accent" />
-              <span className="font-body text-xs tracking-luxury uppercase text-oggi-accent">
+              <span className="w-6 h-px bg-oggi-white/30" />
+              <span className="font-body text-xs tracking-luxury uppercase text-oggi-subtle">
                 Campaign Gallery
               </span>
             </div>
@@ -133,7 +133,7 @@ export default function Gallery() {
                 whileHover={{ opacity: 1 }}
                 className="absolute inset-0 bg-black/50 z-10 flex flex-col justify-end p-6 transition-opacity duration-300"
               >
-                <span className="font-body text-xs tracking-luxury uppercase text-oggi-accent block mb-2">
+                <span className="font-body text-xs tracking-luxury uppercase text-oggi-subtle block mb-2">
                   {item.label}
                 </span>
                 <span className="font-display text-2xl font-black text-oggi-white">
@@ -156,7 +156,7 @@ export default function Gallery() {
           <motion.a
             href="#"
             whileHover={{ scale: 1.02 }}
-            className="flex items-center gap-4 glass px-8 py-4 rounded-full text-sm font-body tracking-luxury uppercase text-oggi-subtle hover:text-oggi-accent hover:border-oggi-accent/30 transition-all duration-300"
+            className="flex items-center gap-4 glass px-8 py-4 rounded-full text-sm font-body tracking-luxury uppercase text-oggi-subtle hover:text-oggi-white hover:border-oggi-white/20 transition-all duration-300"
           >
             <span className="w-4 h-4 rounded-sm bg-gradient-to-br from-purple-500 to-orange-500 flex-shrink-0" />
             Follow @OGGIFashion on Instagram

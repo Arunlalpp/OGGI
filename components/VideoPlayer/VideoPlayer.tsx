@@ -8,7 +8,6 @@ interface VideoPlayerProps {
   src: string;
   poster?: string;
   className?: string;
-  autoplay?: boolean;
   loop?: boolean;
   muted?: boolean;
   controls?: boolean;
@@ -25,7 +24,6 @@ export default function VideoPlayer({
   src,
   poster,
   className = '',
-  autoplay = true,
   loop = true,
   muted = true,
   controls = false,
@@ -71,12 +69,12 @@ export default function VideoPlayer({
           ref={videoRef}
           src={src}
           poster={poster}
-          autoPlay={autoplay}
           loop={loop}
           muted={muted}
           playsInline
           controls={controls}
-          preload="metadata"
+          preload="none"
+          disablePictureInPicture
           className="w-full h-full"
           style={{ objectFit }}
         />

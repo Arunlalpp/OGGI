@@ -77,9 +77,11 @@ export default function Collection() {
                 );
             });
 
-            // Horizontal scroll feel on desktop
+            // Horizontal scroll feel — pin the section and scrub the track
+            // across it on every breakpoint (not desktop-only), driven by the
+            // same vertical scroll used everywhere else on the page.
             const track = sectionRef.current?.querySelector('.collection-track') as HTMLElement;
-            if (track && window.innerWidth >= 1024) {
+            if (track) {
                 const totalWidth = track.scrollWidth - track.parentElement!.clientWidth;
                 gsap.to(track, {
                     x: -totalWidth,
@@ -128,13 +130,13 @@ export default function Collection() {
                 </div>
             </div>
 
-            {/* Cards Track — below lg, native swipe with snap; at lg+, GSAP pin+scrub takes over */}
-            <div className="overflow-x-auto lg:overflow-hidden snap-x snap-mandatory lg:snap-none overscroll-x-contain">
+            {/* Cards Track — GSAP pin+scrub drives horizontal movement on every breakpoint */}
+            <div className="overflow-hidden">
                 <div className="collection-track flex gap-6 px-6 md:px-12 pb-24" style={{ width: 'max-content' }}>
                     {collections.map((col) => (
                         <div
                             key={col.id}
-                            className="collection-card snap-start relative flex-shrink-0 w-[85vw] md:w-[55vw] lg:w-[40vw] h-[70vh] min-h-[500px] overflow-hidden rounded-2xl group"
+                            className="collection-card relative flex-shrink-0 w-[85vw] md:w-[55vw] lg:w-[40vw] h-[70vh] min-h-[500px] overflow-hidden rounded-2xl group"
                         >
                             {/* Video */}
                             <VideoPlayer
